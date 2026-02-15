@@ -19,8 +19,11 @@
       <div class="cs_account_wrap">
         <div class="cs_account_nav cs_radius_10">
           <div class="cs_account_avatar">
-            <img src="{{ asset('template/frontend/assets/images/avatar_1.jpg') }}" alt="">
-            <h3 class=""><span>Hello,</span> <br>Jhon Bironi</h3>
+            <img src="{{ auth()->user()?->profile_photo_url }}"
+                 alt="Profile photo"
+                 style="width:60px;height:60px;object-fit:cover;"
+                 onerror="this.onerror=null;this.src='{{ asset('template/frontend/assets/images/avatar_1.jpg') }}';">
+            <h3 class=""><span>Hello,</span> <br>{{ auth()->user()?->name ?? 'User' }}</h3>
           </div>
           <ul class="cs_account_nav_list cs_mp_0">
             <li>

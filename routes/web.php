@@ -35,6 +35,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/address', [FrontendPageController::class, 'address'])->name('frontend.address');
     Route::get('/add-address', [FrontendPageController::class, 'addAddress'])->name('frontend.add-address');
     Route::get('/update-address', [FrontendPageController::class, 'updateAddress'])->name('frontend.update-address');
+    Route::patch('/update-address', [FrontendPageController::class, 'saveShippingAddress'])->name('frontend.update-address.save');
     Route::get('/account-details', [FrontendPageController::class, 'accountDetails'])->name('frontend.account-details');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

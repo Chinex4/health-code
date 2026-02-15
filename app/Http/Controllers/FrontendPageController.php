@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\UpdateShippingAddressRequest;
 use App\Models\PolicyPage;
 use Illuminate\Contracts\View\View as ViewContract;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\View;
 
 class FrontendPageController extends Controller
@@ -80,12 +82,21 @@ class FrontendPageController extends Controller
 
     public function addAddress(): ViewContract
     {
-        return $this->renderPage('add-address');
+        return $this->renderPage('update-address');
     }
 
     public function updateAddress(): ViewContract
     {
         return $this->renderPage('update-address');
+    }
+
+    public function saveShippingAddress(UpdateShippingAddressRequest $request): RedirectResponse
+    {
+        $request->user()->update($request->validated());
+
+        return redirect()
+            ->route('frontend.update-address')
+            ->with('status', 'shipping-address-updated');
     }
 
     public function accountDetails(): ViewContract

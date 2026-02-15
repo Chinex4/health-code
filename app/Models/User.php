@@ -6,6 +6,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
 
 class User extends Authenticatable
 {
@@ -23,6 +24,17 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'phone',
+        'profile_photo_path',
+        'shipping_first_name',
+        'shipping_last_name',
+        'shipping_phone',
+        'shipping_company',
+        'shipping_country',
+        'shipping_street_address',
+        'shipping_city',
+        'shipping_state',
+        'shipping_zip_code',
         'role',
         'password',
     ];
@@ -58,5 +70,14 @@ class User extends Authenticatable
     public function isUser(): bool
     {
         return $this->role === self::ROLE_USER;
+    }
+
+    public function getProfilePhotoUrlAttribute(): string
+    {
+        if ($this->profile_photo_path && Storage::disk('public')->exists($this->profile_photo_path)) {
+            return asset('storage/' . ltrim($this->profile_photo_path, '/'));
+        }
+
+        return asset('template/frontend/assets/images/avatar_1.jpg');
     }
 }

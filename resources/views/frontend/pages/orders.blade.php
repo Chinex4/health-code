@@ -18,28 +18,31 @@
     <div class="container">
       <div class="cs_account_wrap">
         <div class="cs_account_nav cs_radius_10">
-          <div class="cs_account_avatar">
-            <img src="{{ asset('template/frontend/assets/images/avatar_1.jpg') }}" alt="">
-            <h3 class=""><span>Hello,</span> <br>Jhon Bironi</h3>
-          </div>
-          <ul class="cs_account_nav_list cs_mp_0">
-            <li>
-              <a href="{{ route('frontend.my-account') }}"><span>Dashboard</span></a>
-            </li>
-            <li class="active">
-              <a href="{{ route('frontend.orders') }}"><span>Orders</span></a>
-            </li>
-            <li>
-              <a href="{{ route('frontend.address') }}"><span>Address</span></a>
-            </li>
-            <li>
-              <a href="{{ route('frontend.account-details') }}"><span>Account Details</span></a>
-            </li>
-            <li>
-              <form action="{{ route('logout') }}" method="POST" class="d-inline">@csrf<button type="submit" class="cs_text_btn" style="border:none;background:transparent;padding:0;"><span>Logout</span></button></form>
-            </li>
-          </ul>
-        </div>
+                <div class="cs_account_avatar">
+                    <img src="{{ $user?->profile_photo_url }}" alt="Profile photo"
+                        style="width:60px;height:60px;object-fit:cover;"
+                        onerror="this.onerror=null;this.src='{{ asset('template/frontend/assets/images/avatar_1.jpg') }}';">
+                    <h3 class=""><span>Hello,</span> <br>{{ $user?->name ?? 'User' }}</h3>
+                </div>
+                <ul class="cs_account_nav_list cs_mp_0">
+                    <li class="active">
+                        <a href="{{ route('frontend.my-account') }}"><span>Dashboard</span></a>
+                    </li>
+                    <li>
+                        <a href="{{ route('frontend.orders') }}"><span>Orders</span></a>
+                    </li>
+                    <li>
+                        <a href="{{ route('frontend.address') }}"><span>Address</span></a>
+                    </li>
+                    <li>
+                        <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                            @csrf
+                            <button type="submit" class="cs_text_btn text-red-400"
+                                style="border:none;background:transparent;padding:0; margin: .7rem 1.7rem;"><span>Logout</span></button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
         <div class="cs_account_content">
           <div class="cs_account_card cs_radius_10">
             <div class="cs_account_card_head cs_type_1">
