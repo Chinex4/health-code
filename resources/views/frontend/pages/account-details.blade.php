@@ -1,0 +1,97 @@
+@extends('frontend.layouts.app')
+
+@section('title', 'Health Code - Herbal Wellness Store')
+@section('header_variant', 'default')
+@section('footer_variant', 'type_2')
+
+@section('content')
+    <!-- End Breadcamp -->
+    <div class="container">
+      <div class="cs_height_45 cs_height_lg_45"></div>
+      <ol class="breadcrumb cs_fs_18 mb-0">
+        <li class="breadcrumb-item"><a href="{{ route('frontend.home') }}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('frontend.my-account') }}">My Account</a></li>
+        <li class="breadcrumb-item active"> Details</li>
+      </ol>
+      <div class="cs_height_30 cs_height_lg_30"></div>
+    </div>
+    <div class="container">
+      <div class="cs_account_wrap">
+        <div class="cs_account_nav cs_radius_10">
+          <div class="cs_account_avatar">
+            <img src="{{ asset('template/frontend/assets/images/avatar_1.jpg') }}" alt="">
+            <h3 class=""><span>Hello,</span> <br>Jhon Bironi</h3>
+          </div>
+          <ul class="cs_account_nav_list cs_mp_0">
+            <li>
+              <a href="{{ route('frontend.my-account') }}"><span>Dashboard</span></a>
+            </li>
+            <li>
+              <a href="{{ route('frontend.orders') }}"><span>Orders</span></a>
+            </li>
+            <li>
+              <a href="{{ route('frontend.address') }}"><span>Address</span></a>
+            </li>
+            <li class="active">
+              <a href="{{ route('frontend.account-details') }}"><span>Account Details</span></a>
+            </li>
+            <li>
+              <form action="{{ route('logout') }}" method="POST" class="d-inline">@csrf<button type="submit" class="cs_text_btn" style="border:none;background:transparent;padding:0;"><span>Logout</span></button></form>
+            </li>
+          </ul>
+        </div>
+        <div class="cs_account_content">
+          <div class="cs_account_card cs_radius_10">
+            <div class="cs_account_card_head cs_type_1">
+              <h3 class="cs_fs_18 mb-0">Account Details</h3>
+            </div>
+            <div class="cs_plr_25">
+              <hr>
+              <div class="cs_height_25 cs_height_lg_25"></div>
+              <div class="row cs_gap_y_20">
+                <div class="col-lg-6">
+                  <label class="cs_medium">First Name <span>*</span></label>
+                  <input type="text" class="cs_form_field" value="Jhon">
+                </div>
+                <div class="col-lg-6">
+                  <label class="cs_medium">Last Name <span>*</span></label>
+                  <input type="text" class="cs_form_field" value="Bironi">
+                </div>
+                <div class="col-lg-6">
+                  <label class="cs_medium">Display Name <span>*</span></label>
+                  <input type="text" class="cs_form_field" value="jhonbironi23">
+                </div>
+                <div class="col-lg-6">
+                  <label class="cs_medium">Email <span>*</span></label>
+                  <input type="text" class="cs_form_field" disabled value="jhon.bironi@gmail.com">
+                </div>
+                <div class="col-lg-12">
+                  <label class="cs_medium">Thumbnail</label>
+                  <input type="file" class="cs_form_field">
+                </div>
+              </div>
+              <div class="cs_height_40 cs_height_lg_30"></div>
+              <h3 class="cs_fs_18 cs_semibold mb-0">Password Change</h3>
+              <div class="cs_height_15 cs_height_lg_15"></div>
+              <div class="row cs_gap_y_20">
+                <div class="col-lg-6">
+                  <label class="cs_medium">Current Password <span>*</span></label>
+                  <input type="password" class="cs_form_field">
+                </div>
+                <div class="col-lg-6">
+                  <label class="cs_medium">New Password <span>*</span></label>
+                  <input type="password" class="cs_form_field">
+                </div>
+              </div>
+              <div class="cs_height_30 cs_height_lg_30"></div>
+              <div>
+                <button class="cs_btn cs_style_1 cs_type_1"><span>Save Changes</span></button>
+              </div>
+              <div class="cs_height_30 cs_height_lg_30"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cs_height_120 cs_height_lg_70"></div>
+@endsection
