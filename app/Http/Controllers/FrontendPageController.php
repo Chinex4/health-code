@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\PolicyPage;
 use Illuminate\Contracts\View\View as ViewContract;
 use Illuminate\Support\Facades\View;
 
@@ -35,6 +36,21 @@ class FrontendPageController extends Controller
     public function contact(): ViewContract
     {
         return $this->renderPage('contact');
+    }
+
+    public function termsConditions(): ViewContract
+    {
+        return $this->renderPolicyPage(PolicyPage::SLUG_TERMS);
+    }
+
+    public function faqs(): ViewContract
+    {
+        return $this->renderPolicyPage(PolicyPage::SLUG_FAQS);
+    }
+
+    public function privacyPolicy(): ViewContract
+    {
+        return $this->renderPolicyPage(PolicyPage::SLUG_PRIVACY);
     }
 
     public function myAccount(): ViewContract
@@ -95,5 +111,14 @@ class FrontendPageController extends Controller
         }
 
         return view($view);
+    }
+
+    private function renderPolicyPage(string $slug): ViewContract
+    {
+        $policyPage = PolicyPage::pageFor($slug);
+
+        return view('frontend.pages.policy-content', [
+            'policyPage' => $policyPage,
+        ]);
     }
 }

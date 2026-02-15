@@ -1,3 +1,12 @@
+    @php
+        $siteName = $siteSettings->site_name ?? config('app.name');
+        $logoUrl = $siteSettings->logo_url ?? asset('logoo.png');
+        $contactPhone = $siteSettings->contact_phone ?: '08085688523';
+        $contactEmail = $siteSettings->contact_email ?: 'mamapjoy17@gmail.com';
+        $whatsappNumber = $siteSettings->whatsapp_number;
+        $businessAddress = $siteSettings->business_address ?: ($siteSettings->site_tagline ?: 'Wellness Starts From Within ❤️');
+        $phoneLink = preg_replace('/[^0-9+]/', '', $contactPhone);
+    @endphp
     <!-- Start Footer Section -->
     <div class="container">
         <div class="cs_newsletter cs_style_1 cs_bg_filed cs_radius_16"
@@ -16,7 +25,7 @@
     <footer class="cs_footer cs_style_1 cs_primary_color cs_light cs_white_bg">
         <div class="cs_height_150 cs_height_lg_80"></div>
         <div class="container">
-            <div ><img style="width: 250px" src="{{ asset('logoo.png') }}" alt="Logo"></div>
+            <div><img style="width: 250px" src="{{ $logoUrl }}" alt="{{ $siteName }} Logo"></div>
             <div class="cs_footer_row">
                 <div class="cs_footer_col">
                     <div class="cs_footer_widget">
@@ -32,7 +41,7 @@
                                             fill="currentColor" />
                                     </svg>
                                 </i>
-                                <a href="tel:08085688523">08085688523</a>
+                                <a href="tel:{{ $phoneLink }}">{{ $contactPhone }}</a>
                             </li>
                             <li>
                                 <i>
@@ -52,7 +61,7 @@
                                             fill="currentColor" />
                                     </svg>
                                 </i>
-                                <a href="mailto:mamapjoy17@gmail.com">mamapjoy17@gmail.com</a>
+                                <a href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a>
                             </li>
                             <li>
                                 <i>
@@ -63,8 +72,16 @@
                                             fill="currentColor" />
                                     </svg>
                                 </i>
-                                Wellness Starts From Within ❤️
+                                {{ $businessAddress }}
                             </li>
+                            @if ($whatsappNumber)
+                                <li>
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $whatsappNumber) }}" target="_blank" rel="noopener">
+                                        {{ $whatsappNumber }}
+                                    </a>
+                                </li>
+                            @endif
                         </ul>
                     </div>
                 </div>
@@ -85,7 +102,7 @@
                         <h2 class="cs_widget_title cs_secondary_font cs_semibold cs_fs_16 text-uppercase">PAYMENT &
                             SHIPPING</h2>
                         <ul class="cs_menu_widget cs_mp_0">
-                            <li><a href="#">Terms of Us</a></li>
+                            <li><a href="{{ route('frontend.terms-conditions') }}">Terms & Conditions</a></li>
                             <li><a href="#">Payment Methods</a></li>
                             <li><a href="#">Shipping Guide</a></li>
                             <li><a href="#">Locations We Ship To</a></li>
@@ -97,10 +114,13 @@
             <div class="cs_bottom_footer d-flex justify-content-center cs_fs_14">
                 <ul class="cs_footer_links cs_mp_0">
                     <li>
-                        <a href="#">Privacy Policy</a>
+                        <a href="{{ route('frontend.privacy-policy') }}">Privacy Policy</a>
                     </li>
                     <li>
-                        <a href="#">Terms & Condition</a>
+                        <a href="{{ route('frontend.terms-conditions') }}">Terms & Conditions</a>
+                    </li>
+                    <li>
+                        <a href="{{ route('frontend.faqs') }}">FAQs</a>
                     </li>
                 </ul>
             </div>

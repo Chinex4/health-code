@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
+    @php
+        $siteName = $siteSettings->site_name ?? config('app.name');
+    @endphp
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Health Code Admin')</title>
+    <title>@yield('title', $siteName . ' Admin')</title>
 
     <link rel="stylesheet" type="text/css" href="{{ asset('template/admin-dashboard/css/animate.min.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('template/admin-dashboard/css/animation.css') }}">
@@ -14,7 +17,15 @@
     <link rel="stylesheet" href="{{ asset('template/admin-dashboard/font/fonts.css') }}">
     <link rel="stylesheet" href="{{ asset('template/admin-dashboard/icon/style.css') }}">
 
-    <link rel="shortcut icon" href="{{ asset('template/admin-dashboard/images/favicon.png') }}">
+    <link rel="shortcut icon" href="{{ $siteSettings->logo_url ?? asset('template/admin-dashboard/images/favicon.png') }}">
+    <style>
+        :root {
+            --Main: {{ $siteSettings->primary_color }};
+            --Style: {{ $siteSettings->primary_color }};
+            --Secondary: {{ $siteSettings->primary_color }};
+            --hv-item: {{ $siteSettings->primary_color_light }};
+        }
+    </style>
     @stack('styles')
 </head>
 <body class="body">

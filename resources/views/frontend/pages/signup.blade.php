@@ -62,7 +62,7 @@
             <div class="cs_height_30 cs_height_lg_30"></div>
             <div class="cs_custom_checkbox cs_style_1 cs_light">
               <input type="checkbox" required>
-              <span>I agree to the Terms & Privacy</span>
+              <span>I agree to the <a href="{{ route('frontend.terms-conditions') }}">Terms</a> & <a href="{{ route('frontend.privacy-policy') }}">Privacy</a></span>
             </div>
             <div class="cs_height_30 cs_height_lg_30"></div>
             <button type="submit" class="cs_btn cs_style_1 cs_fs_18 cs_medium w-100">SIGN UP</button>

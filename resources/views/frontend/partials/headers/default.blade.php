@@ -1,3 +1,10 @@
+    @php
+      $siteName = $siteSettings->site_name ?? config('app.name');
+      $logoUrl = $siteSettings->logo_url ?? asset('logoo.png');
+      $tagline = $siteSettings->site_tagline ?: 'Wellness Starts From Within ❤️';
+      $contactPhone = $siteSettings->contact_phone ?: '08085688523';
+      $contactPhoneLink = preg_replace('/[^0-9+]/', '', $contactPhone);
+    @endphp
     <header class="cs_site_header cs_style_1 cs_primary_color cs_sticky_header cs_white_bg">
       <div class="cs_top_header cs_primary_bg cs_accent_light_color cs_light">
         <div class="container">
@@ -16,7 +23,7 @@
                     <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M7.5 0C4.74305 0 2.49999 2.24306 2.49999 5.00001C2.49999 5.82765 2.70692 6.64825 3.10029 7.3761L7.22657 14.8389C7.28151 14.9384 7.38618 15 7.5 15C7.61382 15 7.7185 14.9384 7.77343 14.8389L11.9012 7.37364C12.2931 6.64825 12.5 5.82762 12.5 4.99998C12.5 2.24306 10.257 0 7.5 0ZM7.5 7.5C6.12153 7.5 5.00001 6.37849 5.00001 5.00001C5.00001 3.62153 6.12153 2.50002 7.5 2.50002C8.87848 2.50002 9.99999 3.62153 9.99999 5.00001C9.99999 6.37849 8.87848 7.5 7.5 7.5Z" fill="currentColor"/>
                     </svg>
-                    Wellness Starts From Within ❤️
+                    {{ $tagline }}
                   </p>
                 </li>
               </ul>
@@ -42,7 +49,7 @@
           <div class="cs_main_header_in">
             <div class="cs_main_header_left">
               <a class="cs_site_branding" href="{{ route('frontend.home') }}">
-                <img style="width: 150px" src="{{ asset('logoo.png') }}" alt="Logo">
+                <img style="width: 150px" src="{{ $logoUrl }}" alt="{{ $siteName }} Logo">
               </a>
             </div>
             <div class="cs_main_header_right">
@@ -92,7 +99,7 @@
               <div class="cs_nav_wrap">
                 <div class="cs_site_branding_wrap cs_mobile_show">
                   <a class="cs_site_branding" href="{{ route('frontend.home') }}">
-                    <img src="{{ asset('logoo.png') }}" alt="Logo">
+                    <img src="{{ $logoUrl }}" alt="{{ $siteName }} Logo">
                   </a>
                   <button class="cs_close_mobile_active">
                     <i class="fa-regular fa-circle-xmark"></i>
@@ -118,9 +125,9 @@
               </div>
             </div>
             <div class="cs_bottom_header_right">
-              <a href="#" class="cs_header_number_wrap">
+              <a href="tel:{{ $contactPhoneLink }}" class="cs_header_number_wrap">
                 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-headset"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg>
-                <span class="cs_accent_color cs_fs_24 cs_header_number">08085688523</span>
+                <span class="cs_accent_color cs_fs_24 cs_header_number">{{ $contactPhone }}</span>
                 <span class="cs_header_number_text">24/7 Support Center</span>
               </a>
             </div>

@@ -60,7 +60,7 @@
                             class="cs_widget_title cs_secondary_font cs_semibold cs_fs_16 text-uppercase cs_white_color">
                             PAYMENT & SHIPPING</h2>
                         <ul class="cs_menu_widget cs_mp_0">
-                            <li><a href="#">Terms of Us</a></li>
+                            <li><a href="{{ route('frontend.terms-conditions') }}">Terms & Conditions</a></li>
                             <li><a href="#">Payment Methods</a></li>
                             <li><a href="#">Shipping Guide</a></li>
                             <li><a href="#">Locations We Ship To</a></li>
@@ -122,10 +122,13 @@
             <div class="cs_bottom_footer d-flex cs_fs_14">
                 <ul class="cs_footer_links cs_mp_0">
                     <li>
-                        <a href="#">Privacy Policy</a>
+                        <a href="{{ route('frontend.privacy-policy') }}">Privacy Policy</a>
                     </li>
                     <li>
-                        <a href="#">Terms & Condition</a>
+                        <a href="{{ route('frontend.terms-conditions') }}">Terms & Conditions</a>
+                    </li>
+                    <li>
+                        <a href="{{ route('frontend.faqs') }}">FAQs</a>
                     </li>
                 </ul>
                 <p class="cs_copyright mb-0">Copyright © 2026 Health Code. All Rights Reserved.</p>
