@@ -15,10 +15,10 @@
             <p class="cs_hero_subtitle cs_fs_24">Support your heart. Restore your rhythm.</p>
             <a href="{{ route('frontend.shop') }}" class="cs_btn cs_style_1 cs_fs_18 cs_medium">Shop Cardiotonique</a>
           </div>
-          <div class="cs_hero_mini_img"><img src="{{ asset('template/frontend/assets/images/hero_mini_img_1.png') }}" alt="Hero Mini"></div>
+          {{-- <div class="cs_hero_mini_img"><img src="{{ asset('template/frontend/assets/images/hero_mini_img_1.png') }}" alt="Hero Mini"></div> --}}
         </div>
         <div class="cs_height_60 cs_height_lg_40"></div>
-        <div class="cs_moving_container cs_style_1 overflow-hidden">
+        {{-- <div class="cs_moving_container cs_style_1 overflow-hidden">
           <div class="cs_moving_container_in cs_slide_left">
             <div class="cs_moving_content">
               <div class="cs_brand cs_style_1">
@@ -65,7 +65,7 @@
               </div>
             </div>
           </div>
-        </div>
+        </div> --}}
       </div>
     </section>
     <!-- End Hero Section -->

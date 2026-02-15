@@ -74,39 +74,12 @@
                         </h2>
                         <ul class="cs_menu_widget cs_mp_0">
                             <li><a href="{{ route('login') }}">Sign In</a></li>
-                            <li><a href="{{ route('frontend.shop') }}">New Bag</a></li>
                             <li><a href="{{ route('frontend.wishlist') }}">My Wishlist</a></li>
-                            <li><a href="#">Track My Order</a></li>
-                            <li><a href="#">Help</a></li>
+                            <li><a href="{{ route('frontend.contact') }}">Help</a></li>
                         </ul>
                     </div>
                 </div>
-                <div class="cs_footer_col">
-                    <div class="cs_footer_widget">
-                        <h2 class="cs_widget_title cs_secondary_font cs_semibold cs_fs_16 text-uppercase">INFORMATION
-                        </h2>
-                        <ul class="cs_menu_widget cs_mp_0">
-                            <li><a href="#">Delivery Information</a></li>
-                            <li><a href="{{ route('frontend.shop') }}">Blog</a></li>
-                            <li><a href="#">FAQ</a></li>
-                            <li><a href="{{ route('frontend.contact') }}">Contact Us</a></li>
-                            <li><a href="#">Sitemap</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="cs_footer_col">
-                    <div class="cs_footer_widget">
-                        <h2 class="cs_widget_title cs_secondary_font cs_semibold cs_fs_16 text-uppercase">CUSTOMER
-                            SERVICES</h2>
-                        <ul class="cs_menu_widget cs_mp_0">
-                            <li><a href="#">Shipping & Returns</a></li>
-                            <li><a href="#">Secure Shopping</a></li>
-                            <li><a href="#">International Shipping</a></li>
-                            <li><a href="#">Affiliates</a></li>
-                            <li><a href="#">Contact</a></li>
-                        </ul>
-                    </div>
-                </div>
+                
                 <div class="cs_footer_col">
                     <div class="cs_footer_widget">
                         <h2 class="cs_widget_title cs_secondary_font cs_semibold cs_fs_16 text-uppercase">PAYMENT &
